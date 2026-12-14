@@ -29,6 +29,22 @@ Objective 2:
 For objective 2, I wanted to investigate patterns in ridership, average delays, and total passenger time loss across months, boroughs, peak and off peak periods, and individual bus routes.
 
 I first grouped the data by month to see how ridership, total passenger time loss, and average delay per passenger changed over time. <img width="1702" height="668" alt="image" src="https://github.com/user-attachments/assets/78786466-e64c-4cf2-89dd-ecb42e7a2d51" />
+<img width="1704" height="652" alt="image" src="https://github.com/user-attachments/assets/df57c382-0988-4bb7-92f2-5bf274994af5" />
+<img width="1708" height="636" alt="image" src="https://github.com/user-attachments/assets/778e4813-b529-46a6-8a2b-e351de47538c" />
+so from these we can see that as expected, both ridership and total passenger time loss decreased significantly during COVID before gradually increasing again. While ridership eventually returned to similar levels as before COVID, several months in 2025 and 2026 experienced higher total passenger time loss than any month before COVID. I also noticed a significant spike in average delay in early 2026, reaching approximately 5.8 minutes per passenger.
+
+for boroughs, I grouped the data by borough to compare total passenger time loss and average delay per passenger across the five boroughs.
+<img width="1374" height="782" alt="image" src="https://github.com/user-attachments/assets/54d1c5d6-3461-4d80-bda8-eec41708786e" />
+<img width="1378" height="776" alt="image" src="https://github.com/user-attachments/assets/cbad6696-277d-440e-a6e7-5d8c8ce7b820" />
+from this we found that queens had the highest total passenger time loss despite brooklyn and the bronx having higher average delays. This can be explained by queens having higher total ridership, and this also further shows the importance of accounting for both ridership and average delays in our analysis.
+
+I then compared total passenger time loss and average delay per passenger during peak and off peak periods. Although off peak periods accounted for approximately 60% of the total passenger time loss in our dataset, both periods had very similar average delays of around 3.2 minutes per passenger. This suggests that the difference in total passenger time loss is primarily due to higher cumulative ridership during off peak periods.
+
+I also grouped the data by route to identify the top 10 routes based on total passenger time loss and average delay per passenger. 
+<img width="1706" height="766" alt="image" src="https://github.com/user-attachments/assets/9c2398c5-c1fc-451f-8450-2fb4ed8cf036" />
+<img width="1690" height="786" alt="image" src="https://github.com/user-attachments/assets/bd127b16-40d5-4fea-9893-8f7aab3b49c1" />
+After comparing the two graphs, we can see that none of the top 10 routes by average delay appeared in the top 10 routes by total passenger time loss. This shows that routes with the highest average delays do not necessarily have the greatest overall impact on passengers, especially if they have relatively low ridership.
+
 
 
 Aaron
