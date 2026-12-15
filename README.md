@@ -13,7 +13,7 @@ Objectives :
 Ryan portion:
 dataset/retrieval
 For this project, I chose the MTA Bus Customer Journey-Focused Metrics dataset, which contains monthly data on bus ridership, additional waiting time, and additional travel time across NYC bus routes. I downloaded the dataset as a CSV file from the NY Open Data website and imported it into Python using pandas.
-
+[MTA Bus Customer Journey-Focused Metrics dataset](https://data.ny.gov/d/8mkn-d32t)
 data cleaning and preprocessing
 Before starting on any analysis I first performed data exploration and cleaning. First I checked for missing values, duplicates, incorrect data types, and other inconsistencies. 
 First I converted the month column to datetime format and both the numbers of customers and customer journey time performance columns to numerical values so analysis can be done on them later. I also checked for exact duplicates and duplicate combinations of the columns that identify each record, and saw that none had any duplicates. I did however find one record with an unknown borough, a missing customer journey time performance value, and unusually negative additional waiting and riding times. Given those inconsistencies I decided to remove it from the dataset. 
