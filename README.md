@@ -56,8 +56,17 @@ After comparing the two graphs, we can see that none of the top 10 routes by ave
 
 Overall, we found that both ridership and average delays play an important role in determining total passenger time loss across NYC bus routes.
 
-Objective 3
+Objective 3:
+I wanted to analyze month to month changes in passenger time loss and identify which routes experienced the greatest increases. To do this, I first grouped the data by route and month and calculated the change in passenger time loss by subtracting the previous month's value from the current month's value. I also made sure to only compare consecutive months to avoid comparing across missing months. With this i was able to then identify the 10 largest monthly increases in passenger time loss throughout our dataset.
+<img width="1706" height="868" alt="image" src="https://github.com/user-attachments/assets/4ea9a3f2-d9c3-471e-bea6-c0949275c1c2" />
+From this graph, we can see that five of the ten largest monthly increases occurred in February 2026, which is consistent with the spike in average delays we noticed earlier in objective 2. We also found that BX36 experienced the largest monthly increase in passenger time loss throughout our dataset.
 
+I then wanted to focus specifically on the most recent month in our dataset to identify which routes were currently experiencing the largest increases in passenger time loss.
+<img width="1716" height="750" alt="image" src="https://github.com/user-attachments/assets/929f6313-a13e-4a0f-a5ed-75b5afebd0bb" />
+From this, we found that BX12+ experienced the largest increase in passenger time loss in October 2026. So the routes shown in this graph may be worth investigating further due to their recent increases in passenger time loss. Lastly, I also wanted to see if there were any seasonal patterns in passenger time loss. To account for the potential impact of COVID, I compared the average passenger time loss for each calendar month across all years, both including and excluding 2020.
+
+<img width="1692" height="772" alt="image" src="https://github.com/user-attachments/assets/8f72e734-69b6-47de-9cd9-35c93dbc2e10" />
+We can see that both lines follow a similar trend, with average passenger time loss being highest around September and October and the largest increase between monthly averages occurring from August to September. The two lines overlap from April to August since these months are missing in 2020. This suggests that there may be seasonal patterns in passenger time loss, which would be worth accounting for when developing our predictive models in objective 4.
 
 Aaron
 
