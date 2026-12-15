@@ -83,3 +83,9 @@ The purpose of objective 5 was to utilize machine learning to predict which rout
 <img width="990" height="540" alt="image" src="https://github.com/user-attachments/assets/9bb4bd3e-c2ea-46c0-b566-41981337a006" />
 
 And to conclude, we suggest that the MTA should prioritize investigating routes with high historical passenger time loss and large predicted increases. The B6 and M101 should be considered priorities given their projected increases in passenger time loss for November 2026. The MTA could further investigate whether additional waiting time or additional riding time is contributing more to delays on these routes before determining whether improvements such as better bus spacing or dedicated bus lane enforcement would be appropriate.
+
+Conclusion and Limitations
+
+Overall, through this project, we found that accounting for both ridership and average delays gives us a better understanding of which bus routes have the greatest overall impact on passengers. We were also able to use historical data to predict future changes in passenger time loss, with gradient boosting performing the best in terms of overall prediction error. By considering both historical passenger time loss and predicted future increases, we believe that the MTA could better identify which routes should be prioritized for further investigation and improvements.
+
+However, there are still some limitations to our analysis. Routes that have been operating for longer may naturally accumulate more total passenger time loss, and our models were only able to correctly identify around two to three of the actual top 10 routes experiencing the largest monthly increases on average. If we were to continue this project, we could incorporate additional data such as weather, traffic conditions, construction, and service disruptions to see if these factors could improve our predictions.
