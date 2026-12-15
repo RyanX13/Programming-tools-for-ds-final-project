@@ -11,8 +11,11 @@ Objectives :
 5. Recommend routes for further investigation based on historical passenger time loss and predicted increases.
 
 Ryan portion:
-dataset and data cleaning
-for this project I chose the MTA bus customer journey-focused metrics dataset. Before starting on any analysis I first performed data exploration and cleaning. First I checked for missing values, duplicates, incorrect data types, and other inconsistencies. 
+dataset/retrieval
+For this project, I chose the MTA Bus Customer Journey-Focused Metrics dataset, which contains monthly data on bus ridership, additional waiting time, and additional travel time across NYC bus routes. I downloaded the dataset as a CSV file from the NY Open Data website and imported it into Python using pandas.
+
+data cleaning and preprocessing
+Before starting on any analysis I first performed data exploration and cleaning. First I checked for missing values, duplicates, incorrect data types, and other inconsistencies. 
 First I converted the month column to datetime format and both the numbers of customers and customer journey time performance columns to numerical values so analysis can be done on them later. I also checked for exact duplicates and duplicate combinations of the columns that identify each record, and saw that none had any duplicates. I did however find one record with an unknown borough, a missing customer journey time performance value, and unusually negative additional waiting and riding times. Given those inconsistencies I decided to remove it from the dataset. 
 
 I also looked at potential outliers in ridership, additional waiting time, and additional riding time, and while I noticed many extreme values, I also saw that they occurred repeatedly on specific routes as a pattern rather than isolated incidents. Since extreme delays/patterns are important to our analysis, I decided to retain these values rather than remove them automatically. Additionally, negative delay values were also retained since they represented time saves relative to scheduled service. 
@@ -37,23 +40,33 @@ for boroughs, I grouped the data by borough to compare total passenger time loss
 <img width="1374" height="782" alt="image" src="https://github.com/user-attachments/assets/54d1c5d6-3461-4d80-bda8-eec41708786e" />
 <img width="1378" height="776" alt="image" src="https://github.com/user-attachments/assets/cbad6696-277d-440e-a6e7-5d8c8ce7b820" />
 from this we found that queens had the highest total passenger time loss despite brooklyn and the bronx having higher average delays. This can be explained by queens having higher total ridership, and this also further shows the importance of accounting for both ridership and average delays in our analysis.
+I also wanted to see whether the differences in average delays across boroughs were statistically significant. To do this, I performed a one way ANOVA test and obtained a p-value of approximately 0.0353. Since this is below 0.05, we reject the null hypothesis, suggesting that at least one borough has a different mean route-level delay.
 
 I then compared total passenger time loss and average delay per passenger during peak and off peak periods. Although off peak periods accounted for approximately 60% of the total passenger time loss in our dataset, both periods had very similar average delays of around 3.2 minutes per passenger. This suggests that the difference in total passenger time loss is primarily due to higher cumulative ridership during off peak periods.
+I also performed a one sample t test on the differences between peak and off peak delays for each matched route. Although the difference was statistically significant, I found that peak delays were only about 0.43 minutes higher on average across routes.
 
 I also grouped the data by route to identify the top 10 routes based on total passenger time loss and average delay per passenger. 
 <img width="1706" height="766" alt="image" src="https://github.com/user-attachments/assets/9c2398c5-c1fc-451f-8450-2fb4ed8cf036" />
 <img width="1690" height="786" alt="image" src="https://github.com/user-attachments/assets/bd127b16-40d5-4fea-9893-8f7aab3b49c1" />
-After comparing the two graphs, we can see that none of the top 10 routes by average delay appeared in the top 10 routes by total passenger time loss. This shows that routes with the highest average delays do not necessarily have the greatest overall impact on passengers, especially if they have relatively low ridership.
+After comparing the two graphs, we can see that none of the top 10 routes by average delay appeared in the top 10 routes by total passenger time loss. This shows that routes with the highest average delays do not necessarily have the greatest overall impact on passengers, especially if they have relatively low ridership. Since we also noticed several routes with unusually high average delays, I performed a normality test to better understand their distribution. The p value was well below 0.05, suggesting that average delays across routes do not follow a normal distribution. This is consistent with what we noticed earlier during our analysis.
 
+Overall, we found that both ridership and average delays play an important role in determining total passenger time loss across NYC bus routes.
+
+Objective 3
 
 
 Aaron
-For objective 4, we started by preparing the data. Because the raw MTA dataset reports both Peak and Off-Peak metrics separately, we first aggregated the data to one observation per route per month (df1) by summing "number_of_customers" and "passenger_hours_lost" across both service periods while preserving each route's borough and sorting chronologically.
+
+For objective 4, we started by preparing the data. The goal is to evaluate whether our model makes better predictions than simply looking at historical trends. Because the raw MTA dataset reports both Peak and Off-Peak metrics separately, we first aggregated the data to one observation per route per month (df1) by summing "number_of_customers" and "passenger_hours_lost" across both service periods while preserving each route's borough and sorting chronologically.
 
 And to help standard machine learning models capture patterns without data leakage, we engineered lag and seasonal features and a defined target variable. We also accounted for the major shift in data during COVID, as suggested by the TA.
 
-And to test whether machine learning improves upon simple rules of thumb, we compared two regression algorithms, which were Linear Regression and Random Forest, against two historical trend baselines. We calculated the Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R^2. We found that Random Forest achieved the lowest overall average error, at 2,161.9 hours.
+And to test whether machine learning improves upon simple rules of thumb, we compared five regression algorithms, which were Linear Regression, Ridge Regression, Decision Tree, Random Forest, and Gradient Boosting, with three historical baselines. We calculated the Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), R^2, and Top-10 Hit Rate. We found that Gradient Boosting achieved the lowest overall average error, at 2049.1 hours. These images showcase that.
 
-For objective 5, we forecasted next-month passenger time loss increases. We applied the trained Random Forest model to the most recent month in the dataset, which was October 2026, in order to forecast the passenger hours lost for every active route in November 2026. We found that the top projected increases are for the M15+, B6, B44, B1, and M15 bus routes. 
+<img width="1490" height="540" alt="image" src="https://github.com/user-attachments/assets/063b3382-1771-4835-9cfc-de30fd80857c" />
 
-And to conclude, we suggest that the MTA should prioritize fixing the top high-volume corridors first. This includes the B6, BX12+, BX36, B35, and BX15. A "high volume corridor" refers to NYC's main, heavily traveled buses rather than a minor one. These five Brooklyn and Bronx routes account for the highest cumulative passenger-hours lost in the entire city. They all carry massive ridership along with frequent delays. And most of the lost time occurs while passengers wait at the bus stop, rather than during traffic. So this means that the MTA can focus on better bus spacing to prevent too many passengers on the same bus. 
+The purpose of objective 5 was to utilize machine learning to predict which routes will experience the biggest increase in passenger time loss the following month. Here, we forecasted the data for November 2026, based on the data from October 2026, which is the last month in the data-set. We found that the MTA bus route with the largest predicted increase in passenger time lost is the B6 route in Brooklyn. The predicted increase in passenger time lost is 5,916 hours. Since gradient boosting was validated as our best model, we retrained it on all historical data so the November 2026 forecast is more accurate, as suggested by the TA. Some of the other MTA routes with the highest projected increases include the M101, Q53+, B100, and Q23.
+
+<img width="990" height="540" alt="image" src="https://github.com/user-attachments/assets/9bb4bd3e-c2ea-46c0-b566-41981337a006" />
+
+And to conclude, we suggest that the MTA should prioritize fixing high-target ridership local and SBS routes in Brooklyn, Manhattan, and Queens first. The B6 and M101 represent the most urgent immediate priorities because they rank among the worst routes in cumulative historical time lost while also topping the November 2026 forecast for projected increases in time lost. Because most of the extra delay on these heavily traveled routes come from waiting at bus stops, better bus spacing and dedicated bus lane enforcement in regards to these top routes are essential and will save the greatest amount of time for passengers across the city. 
